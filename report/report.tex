@@ -1,0 +1,87 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{headingblue}{HTML}{174778}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={MH6832 Assignment 1: Portfolio optimization in a binomial market (Report)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\sectiontitle}[1]{\par\addvspace{8pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\prompt}[1]{\textit{#1}}
+\newcommand{\blankcell}{\rule{1.5cm}{.35pt}}
+\newcommand{\plotresult}[2]{%
+  \par\IfFileExists{#1}{%
+    \begin{center}
+      \includegraphics[width=.9\linewidth,height=.20\textheight,keepaspectratio]{#1}%
+    \end{center}%
+  }{\prompt{[Insert figure]}\enspace}#2\par}
+\begin{document}
+\begin{center}
+  {\large\bfseries [MH6832] Reinforcement Learning for Finance}\par
+  {\Large\bfseries\color{headingblue}Assignment 1: Portfolio optimization in a binomial market}\par
+  Individual assignment report
+\end{center}
+
+\textbf{Full name}\quad CAO TIANYU\hfill
+\textbf{Matriculation number}\quad G2609763K
+
+Code: \url{https://github.com/USERNAME/REPO} (commands to reproduce each figure and table are in \texttt{README.md}).
+
+\sectiontitle{Market and wealth grid}
+\textbf{Market.} $d=10$ independent stocks. Stocks 1--5 have $r^+=8\%$, $r^-=-6\%$; stocks 6--10 have $r^+=20\%$, $r^-=-15\%$. The up-probabilities $p=(0.50,0.52,0.54,0.56,0.58,0.49,0.51,0.53,0.55,0.57)$ are pairwise distinct; every stock has a positive weekly mean, between $+1.0\%$ and $+5.0\%$.
+\textbf{Grid.} $L=80$, $x_0=100$, $H=120$, $\mathcal G=\{80,81,\dots,119\}$ (40 states plus Low and High); $\alpha=0.01$, so $U$ is not saturated near \$100, and $\gamma=0.95$, a horizon of about 20 weeks.
+\textbf{Menu} (9 dollar portfolios): \texttt{safe50}/\texttt{safe80} (stock 5 only); \texttt{lowB80} (\$16 in each of stocks 1--5); \texttt{risky30}/\texttt{60}/\texttt{100} (stock 10 only); \texttt{highB60}/\texttt{110} (equal-dollar basket of stocks 6--10); \texttt{all100} (\$10 in every stock). The cheapest costs $\$30\le L$, and \texttt{risky100}, \texttt{all100} and \texttt{highB110} are infeasible below \$100 or \$110.
+\textbf{Justification.} Positions are scaled to the \$20 distance to each barrier, from \$2--4 weekly moves up to one-week exits. A design with \$10 positions was rejected because the floor projection let the optimal policy hover ($\mathbb E[\tau]\approx1.3\times10^5$ weeks). Now the largest exact $\mathbb E[\tau]$ from $x_0$ over \emph{all} policies is 44.7 weeks; fixed-portfolio pilots give 5.0 to 32.4 weeks.
+\textbf{Mean--variance trade-off at $x_0$.} $a=\texttt{risky60}$ has $\mathbb E[a\cdot Z]=2.97$ and $\mathrm{Var}(a\cdot Z)=108.1$ versus $1.06$ and $11.9$ for $b=\texttt{safe50}$: about three times the expected gain at nine times the variance.
+\textbf{Upper exit.} All portfolios have positive mean, so High is reachable from $x_0$ (98.8\% of \texttt{lowB80} pilot episodes exit there). Tasks 1--2 compute $\mathbb E_Z$ exactly over all $2^{10}$ outcomes.
+
+\sectiontitle{Task 1. Value iteration}
+\plotresult{../outputs/figures/fig1_value_iteration.pdf}{\textbf{Figure 1.} $v_k(x_0)$ versus sweep $k$. Final value at $x_0$: 9.98836\quad Selected portfolio: \texttt{lowB80}}
+Stopping tolerance $\eta=10^{-8}$, met after 233 sweeps.
+
+\sectiontitle{Task 2. Policy iteration}
+\plotresult{../outputs/figures/fig2_policy_iteration.pdf}{\textbf{Figure 2.} $v_{\pi_j}(x_0)$ versus policy round $j$ (stable after round 3).}
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Table 1.} Portfolio choices at selected wealth levels.
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Wealth & Initial portfolio & After first improvement & Final portfolio\\
+\midrule
+80  & \texttt{safe50} & \texttt{risky60}  & \texttt{risky60}\\
+84  & \texttt{safe50} & \texttt{lowB80}   & \texttt{safe50}\\
+100 ($x_0$) & \texttt{safe50} & \texttt{lowB80} & \texttt{lowB80}\\
+115 & \texttt{safe50} & \texttt{risky100} & \texttt{safe50}\\
+119 & \texttt{safe50} & \texttt{risky100} & \texttt{risky100}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{minipage}
+
+\textbf{Method.} Initial policy \texttt{safe50} everywhere; exact evaluation by solving $(I-\gamma P_\pi)v=r_\pi$; greedy improvement keeping the current portfolio within a $10^{-10}$ tie tolerance.
+\textbf{Comparison with Task 1.} $\max_x|v_{\rm VI}(x)-v_{\rm PI}(x)|=1.13\times10^{-7}$, within the value-iteration accuracy $\gamma\eta/(1-\gamma)=1.9\times10^{-7}$. Choices agree at all 40 levels, so none differ due to ties. $v_{\rm PI}$ is the benchmark $v^*$.
+\textbf{Interpretation.} Weekly utility is positive, so longer episodes earn more: the policy holds the lowest-variance \texttt{lowB80} inside, de-risks at 115 to avoid an early upper exit, gambles near Low, and at 119 takes \texttt{risky100}, since a down move resets wealth to about \$104.
+
+\sectiontitle{Task 3. First-visit Monte Carlo control}
+\textbf{Settings.} Training samples returns. Initial policy: $\widehat q_0=0$, hence \texttt{safe50} everywhere; ties go to the lowest menu index. Seeds 1, 2, 3 (training: ES, $\varepsilon=0.05$, $\varepsilon=0.3$) and 2026 (testing). Exploring starts: $(X_0,A_0)$ uniform over the 290 feasible pairs. Exploration rates $\varepsilon\in\{0.05,0.3\}$, started at $x_0$. Budget: 500{,}000 episodes per run, checkpoints $n=10^2,10^3,10^4,5\cdot10^4,2\cdot10^5,5\cdot10^5$. Forced exit after $m=2$ all-down weeks (3 training episodes per run).
+\plotresult{../outputs/figures/fig3_monte_carlo.pdf}{\textbf{Figure 3.} Optimality gap $v^*(x_0)-v_{\pi_n}(x_0)$ after $n$ training episodes. Each frozen $\pi_n$ is evaluated exactly: greedy for exploring starts, and the actual $\varepsilon$-greedy policy otherwise. Greedy portfolio at $x_0$ at the first $\to$ last checkpoint: ES \texttt{safe50}$\to$\texttt{lowB80}; $\varepsilon=0.05$ \texttt{lowB80}$\to$\texttt{lowB80}; $\varepsilon=0.3$ \texttt{safe80}$\to$\texttt{lowB80}. Final gaps: 0.141, 0.739, 2.752.}
+\textbf{Exploration and training length.} Even the optimal policy made $\varepsilon$-greedy loses 0.609 ($\varepsilon=0.05$) or 2.750 ($\varepsilon=0.3$). The $\varepsilon=0.3$ curve sits at about that level by $10^4$ episodes, although its greedy part is near-optimal (gap 0.020): the loss is the cost of exploring. With $\varepsilon=0.05$ this cost is smaller, but the extra 0.13 shrinks slowly, as states far from $x_0$ are rarely tried. Exploring starts pay no such cost, so their gap keeps falling with budget (3.06 to 0.14), but all 290 pairs must be estimated, which takes $\gtrsim2\times10^5$ episodes.
+
+\textbf{Table 2.} Exit outcomes from $x_0$ ($N=10{,}000$ fresh episodes per final policy; standard errors of mean $\tau$ 0.3).
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Fraction $Y_\tau<L$ & Fraction $Y_\tau\ge H$ & Mean $\tau$ (weeks)\\
+\midrule
+Greedy after exploring starts & 0.013 & 0.987 & 40.8\\
+$\varepsilon$-greedy ($\varepsilon=0.05$) & 0.024 & 0.976 & 36.9\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both hold \texttt{lowB80} at $x_0$ (Task 2 optimum: 0.010 / 0.990 / 43.7). Its low variance (6.2) and $+\$1.25$ weekly mean give a slow upward drift: long episodes, nearly all ending at High. \textbf{Trade-off:} the higher-mean \texttt{risky60} reaches High sooner (pilot: 5.0 weeks) but exits low 19\% of the time and forfeits weeks of utility. Random switches to such portfolios nearly double the $\varepsilon$-greedy lower-exit fraction and cut about 4 weeks.
+
+\sectiontitle{Remark}
+None.
+\end{document}

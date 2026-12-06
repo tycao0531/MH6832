@@ -1,0 +1,6 @@
+constant_portfolio,mean_weeks,frac_low,frac_high
+safe50,19.35,0.022,0.978
+lowB80,32.43,0.012,0.988
+all100,11.84,0.013,0.987
+highB60,13.14,0.022,0.978
+risky60,4.98,0.191,0.809

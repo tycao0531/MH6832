@@ -1,0 +1,300 @@
+{
+ "v_star_x0": 9.988359282238807,
+ "n_episodes": 500000,
+ "checkpoints": [
+  100,
+  1000,
+  10000,
+  50000,
+  200000,
+  500000
+ ],
+ "n_test": 10000,
+ "M_FORCE": 2,
+ "seeds_train": {
+  "ES": 1,
+  "eps=0.05": 2,
+  "eps=0.3": 3
+ },
+ "seed_test": 2026,
+ "runs": {
+  "ES": {
+   "eps": 0.0,
+   "mean_train_len": 28.957052,
+   "train_exits": {
+    "Low": 44678,
+    "High": 455319,
+    "Forced": 3,
+    "Cap": 0
+   },
+   "log": [
+    {
+     "episode": 100,
+     "v_x0": 6.9318384292611785,
+     "g_x0": "safe50"
+    },
+    {
+     "episode": 1000,
+     "v_x0": 7.284844970167394,
+     "g_x0": "highB60"
+    },
+    {
+     "episode": 10000,
+     "v_x0": 8.630541179202599,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 50000,
+     "v_x0": 9.072110130042939,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 200000,
+     "v_x0": 9.772209258072312,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 500000,
+     "v_x0": 9.847644305187085,
+     "g_x0": "lowB80"
+    }
+   ],
+   "final_policy": [
+    "safe80",
+    "highB60",
+    "highB60",
+    "safe50",
+    "safe50",
+    "safe50",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "highB60",
+    "safe80",
+    "safe50",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "safe50",
+    "highB60",
+    "risky100",
+    "risky100",
+    "risky100"
+   ]
+  },
+  "eps=0.05": {
+   "eps": 0.05,
+   "mean_train_len": 35.010128,
+   "train_exits": {
+    "Low": 13653,
+    "High": 486344,
+    "Forced": 3,
+    "Cap": 0
+   },
+   "log": [
+    {
+     "episode": 100,
+     "v_x0": 7.4268053103883584,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 1000,
+     "v_x0": 7.840254906530813,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 10000,
+     "v_x0": 8.405590161325526,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 50000,
+     "v_x0": 8.910357121992352,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 200000,
+     "v_x0": 9.123162247722753,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 500000,
+     "v_x0": 9.249098542737288,
+     "g_x0": "lowB80"
+    }
+   ],
+   "final_policy": [
+    "risky60",
+    "highB60",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "risky100",
+    "risky100",
+    "risky100",
+    "risky100"
+   ]
+  },
+  "eps=0.3": {
+   "eps": 0.3,
+   "mean_train_len": 21.529556,
+   "train_exits": {
+    "Low": 38598,
+    "High": 461399,
+    "Forced": 3,
+    "Cap": 0
+   },
+   "log": [
+    {
+     "episode": 100,
+     "v_x0": 5.4245963821683,
+     "g_x0": "safe80"
+    },
+    {
+     "episode": 1000,
+     "v_x0": 6.165291974251403,
+     "g_x0": "risky30"
+    },
+    {
+     "episode": 10000,
+     "v_x0": 6.971205706000821,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 50000,
+     "v_x0": 7.178657702998828,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 200000,
+     "v_x0": 7.19947495719473,
+     "g_x0": "lowB80"
+    },
+    {
+     "episode": 500000,
+     "v_x0": 7.236587371684595,
+     "g_x0": "lowB80"
+    }
+   ],
+   "final_policy": [
+    "risky60",
+    "highB60",
+    "highB60",
+    "safe50",
+    "safe50",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "safe50",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "lowB80",
+    "safe50",
+    "risky100",
+    "risky100",
+    "risky100",
+    "risky100"
+   ]
+  }
+ },
+ "table2": {
+  "ES (greedy)": {
+   "low": 0.0129,
+   "high": 0.9871,
+   "forced": 0.0,
+   "cap": 0.0,
+   "mean_weeks": 40.8113,
+   "se_weeks": 0.31654350287112354
+  },
+  "$\\varepsilon$-greedy, $\\varepsilon=0.05$": {
+   "low": 0.0243,
+   "high": 0.9757,
+   "forced": 0.0,
+   "cap": 0.0,
+   "mean_weeks": 36.9219,
+   "se_weeks": 0.310500372120725
+  },
+  "PI optimum (reference)": {
+   "low": 0.0102,
+   "high": 0.9898,
+   "forced": 0.0,
+   "cap": 0.0,
+   "mean_weeks": 43.6967,
+   "se_weeks": 0.34647325334364304
+  }
+ }
+}

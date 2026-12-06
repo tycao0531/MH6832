@@ -1,0 +1,4 @@
+policy,g(x0),frac_low,frac_high,frac_forced,mean_weeks,se_weeks
+ES (greedy),lowB80,0.0129,0.9871,0.0000,40.81,0.32
+$\varepsilon$-greedy, $\varepsilon=0.05$,lowB80,0.0243,0.9757,0.0000,36.92,0.31
+PI optimum (reference),lowB80,0.0102,0.9898,0.0000,43.70,0.35

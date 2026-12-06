@@ -1,0 +1,6 @@
+Round j,v_{pi_j}(x_0),x=80,x=82,x=84,x=100,x=115,x=116,x=119
+0,7.3108,safe50,safe50,safe50,safe50,safe50,safe50,safe50
+1,9.5813,risky60,highB60,lowB80,lowB80,risky100,risky100,risky100
+2,9.9365,risky60,highB60,safe50,lowB80,safe50,risky100,risky100
+3,9.9884,risky60,highB60,safe50,lowB80,safe50,highB60,risky100
+VI (Task 1),9.9884,risky60,highB60,safe50,lowB80,safe50,highB60,risky100
