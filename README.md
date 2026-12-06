@@ -20,8 +20,8 @@ This repository solves a finite, time-homogeneous MDP for portfolio choice in a 
 Tested with Python 3.13, numpy 2.5 and matplotlib 3.11. Any Python ≥ 3.9 with numpy ≥ 1.24 and matplotlib ≥ 3.7 should work.
 
 ```bash
-git clone <this-repo-url>
-cd <repo-folder>
+git clone https://github.com/tycao0531/MH6832.git
+cd MH6832
 python3 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
